@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.ehcache.org/v3"
+        xsi:schemaLocation="http://www.ehcache.org/v3
+        http://www.ehcache.org/schema/ehcache-core-3.0.xsd">
+
+    <!-- Конфигурация кеша по умолчанию -->
+    <cache-template name="default">
+        <key-type>java.lang.Object</key-type>
+        <value-type>java.lang.Object</value-type>
+        <expiry>
+            <ttl unit="minutes">10</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">1000</heap>
+            <offheap unit="MB">10</offheap>
+        </resources>
+    </cache-template>
+
+    <!-- Кеш для Hibernate entities -->
+    <cache alias="default-query-results-region" uses-template="default">
+        <expiry>
+            <ttl unit="minutes">5</ttl>
+        </expiry>
+    </cache>
+
+    <cache alias="default-update-timestamps-region" uses-template="default">
+        <expiry>
+            <ttl unit="minutes">30</ttl>
+        </expiry>
+    </cache>
+
+    <!-- Кеш для сущности Product -->
+    <cache alias="com.example.productmanagement.model.Product" uses-template="default">
+        <expiry>
+            <ttl unit="minutes">15</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">500</heap>
+        </resources>
+    </cache>
+
+    <!-- Кеш для сущности Category -->
+    <cache alias="com.example.productmanagement.model.Category" uses-template="default">
+        <expiry>
+            <ttl unit="hours">1</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">100</heap>
+        </resources>
+    </cache>
+
+    <!-- Кеш для коллекций (many-to-many) -->
+    <cache alias="com.example.productmanagement.model.Product.categories" uses-template="default">
+        <expiry>
+            <ttl unit="minutes">20</ttl>
+        </expiry>
+    </cache>
+
+    <cache alias="com.example.productmanagement.model.Category.products" uses-template="default">
+        <expiry>
+            <ttl unit="minutes">20</ttl>
+        </expiry>
+    </cache>
+
+</config>

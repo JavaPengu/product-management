@@ -1,0 +1,22 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: product-management-vpa
+  namespace: product-management
+spec:
+  targetRef:
+    apiVersion: "apps/v1"
+    kind: Deployment
+    name: product-management
+  updatePolicy:
+    updateMode: "Auto"
+  resourcePolicy:
+    containerPolicies:
+      - containerName: "*"
+        minAllowed:
+          cpu: "500m"
+          memory: "512Mi"
+        maxAllowed:
+          cpu: "2"
+          memory: "2Gi"
+        controlledResources: ["cpu", "memory"]
